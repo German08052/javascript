@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Document</title>
+    <script>
+        // 1.- Validación de datos usando getElementById en lugar de document.forms
+        function ValidarFormulario() {
+            let x = document.getElementById("txtNombre").value;
+            if (x == "") {
+                alert("Debes capturar el nombre");
+            } else {
+                alert("Dato correcto: " + x);
+            }
+        }
+
+        // 2.- Credencial del CETis usando getElementById y construyendo el texto en un solo bloque
+        function mostrarCredencial() {
+            let nom = document.getElementById("txtNombreCred").value;
+            let ctrl = document.getElementById("txtControl").value;
+            let esp = document.getElementById("txtEspecialidad").value;
+            let tur = document.getElementById("txtTurno").value;
+
+            if (nom == "" || ctrl == "" || esp == "" || tur == "") {
+                alert("Faltan datos por capturar en la credencial.");
+                return;
+            }
+
+            document.getElementById("credencialCompleta").innerText = 
+                "ALUMNO: " + nom + " | NO. CONTROL: " + ctrl + " | ESPECIALIDAD: " + esp + " | TURNO: " + tur;
+        }
+
+        // 3.- Área de un rectángulo capturando valores mediante document.forms
+        function calcularArea() {
+            const b = parseFloat(document.forms["frmGeneral"]["baseRect"].value);
+            const h = parseFloat(document.forms["frmGeneral"]["alturaRect"].value);
+
+            if (isNaN(b) || isNaN(h)) {
+                alert("Por favor, introduce números válidos en ambos campos.");
+                return;
+            }
+
+            const area = b * h;
+            alert("El área del rectángulo es: " + area);
+        }
+
+        // 4.- Promedio de 3 parciales capturando desde document.forms y mostrando alerta + texto en pantalla
+        function calcularPromedio() {
+            // Captura directa desde el formulario único
+            const e1 = parseFloat(document.forms["frmGeneral"]["ex1"].value);
+            const t1 = parseFloat(document.forms["frmGeneral"]["tr1"].value);
+            const a1 = parseFloat(document.forms["frmGeneral"]["as1"].value);
+
+            const e2 = parseFloat(document.forms["frmGeneral"]["ex2"].value);
+            const t2 = parseFloat(document.forms["frmGeneral"]["tr2"].value);
+            const a2 = parseFloat(document.forms["frmGeneral"]["as2"].value);
+
+            const e3 = parseFloat(document.forms["frmGeneral"]["ex3"].value);
+            const t3 = parseFloat(document.forms["frmGeneral"]["tr3"].value);
+            const a3 = parseFloat(document.forms["frmGeneral"]["as3"].value);
+
+            if (isNaN(e1) || isNaN(t1) || isNaN(a1) || 
+                isNaN(e2) || isNaN(t2) || isNaN(a2) || 
+                isNaN(e3) || isNaN(t3) || isNaN(a3)) {
+                alert("Por favor, introduce números válidos en todas las calificaciones.");
+                return;
+            }
+
+            // Sumar primero todos los exámenes, todos los trabajos y todas las asistencias
+            const sumaExamenes = (e1 + e2 + e3) / 3;
+            const sumaTrabajos = (t1 + t2 + t3) / 3;
+            const sumaAsistencias = (a1 + a2 + a3) / 3;
+
+            // Aplicar los porcentajes (50%, 40%, 10%)
+            const promedioFinal = (sumaExamenes * 0.50) + (sumaTrabajos * 0.40) + (sumaAsistencias * 0.10);
+
+            document.getElementById("resExamenes").innerText = sumaExamenes;
+            document.getElementById("resTrabajos").innerText = sumaTrabajos;
+            document.getElementById("resAsistencias").innerText = sumaAsistencias;
+            document.getElementById("resPromedioFinal").innerText = promedioFinal;
+        }
+    </script>
+</head>
+<body>
+
+    <form name="frmGeneral">
+
+        <table border="1" cellpadding="10" width="100%">
+            <!-- SECCIÓN 1 Y 3 EN LA FILA SUPERIOR -->
+            <tr>
+                <td width="50%" valign="top">
+                    <h3>Actividad 1: Validación</h3>
+                    <label>Nombre: </label>
+                    <input type="text" id="txtNombre">
+                    <input type="button" value="Validar" onClick="ValidarFormulario()">
+                </td>
+
+                <td width="50%" valign="top">
+                    <h3>Actividad 3: Área de Rectángulo</h3>
+                    <label>Base: </label><input type="number" name="baseRect"><br><br>
+                    <label>Altura: </label><input type="number" name="alturaRect"><br><br>
+                    <button type="button" onclick="calcularArea()">Calcular Área</button>
+                </td>
+            </tr>
+
+            <!-- SECCIÓN 2 EN LA FILA MEDIA -->
+            <tr>
+                <td colspan="2">
+                    <h3>Actividad 2: Credencial Digital CETis</h3>
+                    <label>Nombre: </label><input type="text" id="txtNombreCred">
+                    <label>No. Control: </label><input type="text" id="txtControl">
+                    <label>Especialidad: </label><input type="text" id="txtEspecialidad">
+                    <label>Turno: </label><input type="text" id="txtTurno">
+                    <input type="button" value="Generar Credencial" onClick="mostrarCredencial()">
+                    
+                    <h3>Vista Previa: <span id="credencialCompleta">Sin datos</span></h3>
+                </td>
+            </tr>
+
+            <!-- SECCIÓN 4 EN LA FILA INFERIOR -->
+            <tr>
+                <td colspan="2">
+                    <h3>Actividad 4: Registro de Calificaciones (3 Parciales)</h3>
+                    <table border="1" cellpadding="5">
+                        <tr>
+                            <th>Rubro / Porcentaje</th>
+                            <th>Parcial 1</th>
+                            <th>Parcial 2</th>
+                            <th>Parcial 3</th>
+                            <th>Promedio por Rubro</th>
+                        </tr>
+                        <tr>
+                            <td>Examen (50%)</td>
+                            <td><input type="number" name="ex1"></td>
+                            <td><input type="number" name="ex2"></td>
+                            <td><input type="number" name="ex3"></td>
+                            <td><span id="resExamenes">0</span></td>
+                        </tr>
+                        <tr>
+                            <td>Trabajos (40%)</td>
+                            <td><input type="number" name="tr1"></td>
+                            <td><input type="number" name="tr2"></td>
+                            <td><input type="number" name="tr3"></td>
+                            <td><span id="resTrabajos">0</span></td>
+                        </tr>
+                        <tr>
+                            <td>Asistencias (10%)</td>
+                            <td><input type="number" name="as1"></td>
+                            <td><input type="number" name="as2"></td>
+                            <td><input type="number" name="as3"></td>
+                            <td><span id="resAsistencias">0</span></td>
+                        </tr>
+                    </table>
+                    <br>
+                    <button type="button" onclick="calcularPromedio()">Obtener Calificación Final</button>
+                    <h3>Calificación Final del Semestre: <span id="resPromedioFinal">0</span></h3>
+                </td>
+            </tr>
+        </table>
+
+    </form>
+
+</body>
+</html>
